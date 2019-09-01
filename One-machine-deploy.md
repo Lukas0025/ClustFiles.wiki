@@ -1,5 +1,3 @@
-## Run it on single machine
-
 #### amd64 (normal PC)
 
 ```sh
