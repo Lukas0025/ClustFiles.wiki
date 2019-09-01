@@ -22,7 +22,7 @@ docker run -d -v /lib/modules:/lib/modules:ro \
            --privileged \
            lukasplevac/simplenfs
 ```
-ip of your new NFS is `your node ip` and patchForClustFilesOnServer is `/nfs`
+ip of your new NFS is `172.157.248.2` and patchForClustFilesOnServer is `/nfs`
 
 **1. clone repo**
 ```sh
