@@ -1,4 +1,4 @@
-**0. you need own NFS if you dont have it use this (only 2 commands)**
+**0. you need own NFS if you dont have it use this (only 2 commands) <= not working now sorry :(**
 
 _Warning: only on network with restricted access it dont have password.
 otherwise use https://github.com/ehough/docker-nfs-server or set up nfs on node_
