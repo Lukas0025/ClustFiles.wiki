@@ -1,15 +1,14 @@
-**0. you need own NFS if you dont have it use this (only 2 commands)**
+**0. you need own NFS if you dont have it use this (only 3 commands)**
 
-_Warning: only on network with restricted access it dont have password.
-otherwise use https://github.com/ehough/docker-nfs-server or set up nfs on node_
 ```sh
+docker network create -d overlay --subnet=172.157.248.0/24 --attachable ClustFilesNFS
 docker volume create clustfilesstorage
 
 # for arm64 (raspberry pi)
 docker run -d -v /lib/modules:/lib/modules:ro \
            -v clustfilesstorage:/nfs \
            --network ClustFilesNFS \
-           -p 2049:2049 \
+           --ip 172.157.248.2 \
            --restart=always \
            --privileged \
            lukasplevac/simplenfs:aarch64-latest
@@ -18,7 +17,7 @@ docker run -d -v /lib/modules:/lib/modules:ro \
 docker run -d -v /lib/modules:/lib/modules:ro \
            -v clustfilesstorage:/nfs \
            --network ClustFilesNFS \
-           -p 2049:2049 \
+           --ip 172.157.248.2 \
            --restart=always \
            --privileged \
            lukasplevac/simplenfs
