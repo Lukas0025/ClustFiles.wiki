@@ -1,28 +1,3 @@
-**0. you need own NFS if you dont have it use this (only 3 commands)**
-
-```sh
-docker network create -d overlay --subnet=172.157.248.0/24 --attachable ClustFilesNFS
-docker volume create clustfilesstorage
-
-# for arm64 (raspberry pi)
-docker run -d -v /lib/modules:/lib/modules:ro \
-           -v clustfilesstorage:/nfs \
-           --network ClustFilesNFS \
-           --ip 172.157.248.2 \
-           --restart=always \
-           --privileged \
-           lukasplevac/simplenfs:aarch64-latest
-
-# for amd64 (normal pc)
-docker run -d -v /lib/modules:/lib/modules:ro \
-           -v clustfilesstorage:/nfs \
-           --network ClustFilesNFS \
-           --ip 172.157.248.2 \
-           --restart=always \
-           --privileged \
-           lukasplevac/simplenfs
-```
-ip of your new NFS is `172.157.248.2` and patchForClustFilesOnServer is `/nfs`
 
 **1. clone repo**
 ```sh
